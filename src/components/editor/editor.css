@@ -671,3 +671,252 @@
   background: #ccc;
   border-radius: 3px;
 }
+
+/* ========== 协作光标 ========== */
+.collaboration-carets__caret {
+  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-carets__label {
+  border-radius: 6px 6px 6px 2px;
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  left: -1px;
+  line-height: normal;
+  padding: 0.25rem 0.5rem;
+  position: absolute;
+  top: -1.8em;
+  user-select: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+/* ========== 协作状态栏 ========== */
+.collab-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 0 auto 12px;
+  padding: 8px 14px;
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #374151;
+  gap: 12px;
+}
+
+/* ── 用户身份区 ── */
+.collab-user-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.collab-color-picker {
+  position: relative;
+}
+
+.collab-color-picker:hover .collab-color-palette {
+  display: flex;
+}
+
+.collab-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  transition: transform 0.15s;
+}
+
+.collab-user-avatar:hover {
+  transform: scale(1.1);
+}
+
+.collab-color-palette {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 6px;
+  gap: 5px;
+  flex-wrap: wrap;
+  width: 96px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  z-index: 200;
+}
+
+.collab-color-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.1s;
+  padding: 0;
+}
+
+.collab-color-dot:hover {
+  transform: scale(1.2);
+}
+
+.collab-color-dot.active {
+  border-color: #1a1a1a;
+  transform: scale(1.15);
+}
+
+.collab-user-name {
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.collab-user-name:hover {
+  background: #f0f0f0;
+}
+
+.collab-edit-icon {
+  font-size: 11px;
+  color: #9ca3af;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.collab-user-name:hover .collab-edit-icon {
+  opacity: 1;
+}
+
+.collab-name-input {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  border: 1px solid #4f6ef7;
+  border-radius: 4px;
+  padding: 2px 6px;
+  outline: none;
+  width: 120px;
+  background: #fff;
+}
+
+.collab-status-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.collab-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.collab-status-label {
+  font-weight: 600;
+}
+
+.collab-status-sep {
+  color: #d0d0d0;
+}
+
+.collab-status-info {
+  color: #6b7280;
+}
+
+.collab-status-unsynced {
+  color: #d97706;
+  font-weight: 500;
+}
+
+.collab-status-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.collab-btn {
+  padding: 4px 12px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.collab-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.collab-btn-danger {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.collab-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+  color: #fff;
+}
+
+.collab-btn-success {
+  background: #dcfce7;
+  color: #16a34a;
+  border-color: #86efac;
+}
+
+.collab-btn-success:hover:not(:disabled) {
+  background: #16a34a;
+  color: #fff;
+}
+
+.collab-btn-warning {
+  background: #fef3c7;
+  color: #d97706;
+  border-color: #fcd34d;
+}
+
+.collab-btn-warning:hover:not(:disabled) {
+  background: #d97706;
+  color: #fff;
+}
+
+/* ========== 连接中占位 ========== */
+.collab-connecting {
+  max-width: 900px;
+  margin: 0 auto 12px;
+  padding: 16px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+}

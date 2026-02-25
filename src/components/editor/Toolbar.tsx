@@ -37,13 +37,14 @@ export const Toolbar: React.FC<ToolbarProps> = ({ editor }) => {
 
       {/* 标题 */}
       {([1, 2, 3] as const).map(level => (
-        btn(
-          editor.isActive('heading', { level }),
-          false,
-          () => editor.chain().focus().toggleHeading({ level }).run(),
-          `标题${level}`,
-          <span key={level}>H{level}</span>
-        )
+        <button
+          key={level}
+          className={`toolbar-btn ${editor.isActive('heading', { level }) ? 'active' : ''}`}
+          onClick={() => editor.chain().focus().toggleHeading({ level }).run()}
+          title={`标题${level}`}
+        >
+          H{level}
+        </button>
       ))}
 
       <div className="toolbar-divider" />
